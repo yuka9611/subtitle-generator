@@ -6,9 +6,9 @@
 
 ## 使用
 
-1. 在 Colab 中选择当前 GPU 运行时。若 Colab 预装 NumPy 低于 pyannote 4 所需的 2.2.2，初始化会先将 NumPy 固定到 2.2.6 并自动重启一次 kernel；重连后再次运行全部单元格即可。其余 SciPy/Numba/Torch/Transformers 保持 Colab 配套版本。
+1. 在 Colab 中选择当前 GPU 运行时。若 Colab 预装 NumPy 低于 pyannote 4 所需的 2.2.2，初始化会先将 NumPy 固定到 2.2.6 并自动重启一次 kernel；重连后再次运行全部单元格即可。对于 2.2.2 以上且低于 3 的 NumPy（含 2.4.x），优先保留 Colab 原生版本，并按已安装 Numba/SciPy 等包声明的依赖检查实际兼容性，不再固定上限为 2.3。其余 SciPy/Numba/Torch/Transformers 保持 Colab 配套版本。
 2. 配置 `HF_TOKEN`（pyannote 全局说话人识别需要）：先打开 https://huggingface.co/pyannote/speaker-diarization-community-1 点击 **Agree and access repository** 接受许可，再在 https://huggingface.co/settings/tokens 创建 **Fine-grained** Access Token，勾选 **Read access** 与 **Access to public gated repositories / gated models**，最后在 Colab 右侧 **🔑 Secrets** 新建 `HF_TOKEN` 并打开本 Notebook 的访问开关。
-3. 按顺序运行 Notebook（未配置 `HF_TOKEN` 时会自动回退到 MOSS 拼接 + 后处理合并，不会中断）。pyannote 核心子依赖固定到与 NumPy 2.2.x 兼容的一组版本，MOSS 本体使用 `--no-deps` 安装。若初始化提示内存/磁盘 NumPy 或 SciPy 版本不一致，请删除当前 Colab 运行时后重新连接。
+3. 按顺序运行 Notebook（未配置 `HF_TOKEN` 时会自动回退到 MOSS 拼接 + 后处理合并，不会中断）。pyannote 核心子依赖仍固定到原有版本组合，MOSS 本体使用 `--no-deps` 安装；初始化新增 Numba/librosa 导入自检。若提示原生依赖不兼容，请使用配套的 Colab 运行时，不要单独强制降级 NumPy。若初始化提示内存/磁盘 NumPy 或 SciPy 版本不一致，请删除当前 Colab 运行时后重新连接。
 4. 选择音频或视频。
 5. 设置语言、热词和预期说话人数。
 6. 下载与视频同名的 SRT/ASS 或诊断包。
